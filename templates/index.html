@@ -196,14 +196,64 @@
       </div>
     </section>
 
-    <section class="how" id="how" aria-labelledby="how-title">
-      <h2 class="h2" id="how-title">{{ how.title }}</h2>
-      <ol class="how__list">{% for step in how.steps %}
-        <li data-reveal-group>
-          <span class="how__verb" data-reveal>{{ step.title }}</span>
-          <p data-reveal>{{ step.text }}</p>
-        </li>{% endfor %}
-      </ol>
+    <!-- "איך זה עובד" כסיפור בגלילה: קעקוע אחד, מהסקיצה ועד הקו האחרון. הטקסטים של השלבים מגיעים מ-content/how.yml -->
+    <section class="story" id="how" aria-labelledby="how-title">
+      <div class="story__intro">
+        <p class="story__kicker">מהסקיצה הראשונה ועד הקו האחרון</p>
+        <h2 class="h2" id="how-title">{{ how.title }}</h2>
+      </div>
+      <div class="story__stage">
+        <ol class="story__steps">{% for step in how.steps %}
+          <li class="story__step">
+            <p class="story__n" aria-hidden="true">0{{ loop.index }}</p>
+            <h3 class="story__t">{{ step.title }}</h3>
+            <p class="story__p">{{ step.text }}</p>
+          </li>{% endfor %}
+          <li class="story__step story__step--last">
+            <p class="story__n" aria-hidden="true">0{{ how.steps|length + 1 }}</p>
+            <h3 class="story__t">עד הקו האחרון.</h3>
+            <p class="story__p">צבעונים · פיין-ליין · ירך</p>
+          </li>
+        </ol>
+        <div class="story__visual">
+          <svg viewBox="0 0 500 625" role="img" aria-label="קעקוע צבעונים: מסקיצה בעיפרון, לסטנסיל סגול על העור, ועד הקעקוע הגמור">
+            <defs>
+              <clipPath id="story-clip"><rect width="500" height="625" rx="8"/></clipPath>
+              <mask id="story-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="625">
+                <g class="story__reveal" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">{% include '_story_lines.html' %}</g>
+                <rect class="story__reveal-all" width="500" height="625" fill="#fff"/>
+              </mask>
+            </defs>
+            <g clip-path="url(#story-clip)">
+              <rect class="story__paper" width="500" height="625" fill="#f4f1ea"/>
+              <image class="story__pencil" href="assets/img/story/pencil.jpg" width="500" height="625" opacity="0"/>
+              <image class="story__skin" href="assets/img/story/skin.jpg" width="500" height="625" opacity="0"/>
+              <g class="story__lines" fill="none" stroke="#4a4744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{% include '_story_lines.html' %}</g>
+              <image class="story__final" href="assets/img/story/final.jpg" width="500" height="625" mask="url(#story-reveal)"/>
+            </g>
+            <g class="story__hand" opacity="0">
+              <g class="story__buzz">
+                <rect class="hand__body" x="98" y="-11" width="64" height="22" rx="9"/>
+                <rect class="hand__ring" x="92" y="-9.5" width="8" height="19" rx="2"/>
+                <rect class="hand__grip" x="40" y="-8" width="54" height="16" rx="4"/>
+                <path class="hand__knurl" d="M50 -8v16M58 -8v16M66 -8v16M74 -8v16M82 -8v16"/>
+                <path class="hand__cart" d="M10 -2.6 L40 -5.5 L40 5.5 L10 2.6 Z"/>
+                <path class="hand__needle" d="M0 0 L11 0"/>
+                <path class="hand__glove" d="M120 -34 C 150 -44, 186 -38, 198 -20 C 210 0, 206 34, 190 46 C 172 58, 146 56, 132 44 C 120 34, 112 16, 108 4 Z"/>
+                <path class="hand__cuff" d="M196 -24 C 212 -4, 210 30, 192 48"/>
+                <path class="hand__glove" d="M126 -30 C 104 -26, 74 -20, 56 -16 C 46 -14, 42 -6, 50 -3 C 70 -2, 100 -6, 124 -10 Z"/>
+                <path class="hand__glove" d="M122 16 C 106 18, 84 18, 68 14 C 58 11, 58 2, 66 1 C 86 0, 108 2, 124 4 Z"/>
+                <path class="hand__glove" d="M134 40 C 118 42, 96 38, 86 30 C 80 24, 84 18, 92 18 C 106 20, 120 24, 136 26 Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="story__progress" aria-hidden="true">{% for step in how.steps %}<i><b></b></i>{% endfor %}</div>
+      </div>
+      <div class="story__outro">
+        <p class="story__cta-t">רוצים שגם שלכם יתחיל ככה?</p>
+        <a class="btn" href="https://wa.me/{{ wa_number }}?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8%20%D7%9C%D7%A7%D7%A2%D7%A7%D7%95%D7%A2" target="_blank" rel="noopener">ספרו לי על הרעיון שלכם <span class="sr-only">(נפתח בחלון חדש)</span></a>
+      </div>
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title">

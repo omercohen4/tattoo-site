@@ -398,7 +398,8 @@
       st.kill();
     });
     gsap.globalTimeline.getChildren(true, true, true).forEach(function (t) { t.progress(1); });
-    document.documentElement.classList.remove('intro');
+    document.documentElement.classList.remove('intro', 'motion');
+    gsap.set('.story__step', { clearProps: 'opacity,transform' });
     var h = document.querySelector('.hand');
     if (h) h.classList.remove('is-working');
   };
@@ -543,6 +544,96 @@
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1200); })]).then(playIntro);
 
+  // איך זה עובד, כסיפור בגלילה: הסקיצה מציירת את עצמה, הופכת לסטנסיל, עוברת לעור,
+  // והיד עם המכונה מקעקעת אותה. החלק ננעץ למסך עד שהסיפור נגמר
+  var story = document.querySelector('.story');
+  if (story) {
+    var sLines = Array.prototype.slice.call(story.querySelectorAll('.story__lines path'));
+    var sReveal = Array.prototype.slice.call(story.querySelectorAll('.story__reveal path'));
+    var sHand = story.querySelector('.story__hand');
+    var sSteps = story.querySelectorAll('.story__step');
+    var sBars = story.querySelectorAll('.story__progress b');
+    var sPhone = window.matchMedia('(max-width: 760px)').matches;
+
+    var hidePaths = function (paths) {
+      return paths.map(function (p) {
+        var L = p.getTotalLength();
+        p.style.strokeDasharray = L;
+        p.style.strokeDashoffset = L;
+        p.style.visibility = 'hidden'; // קו עם קצה מעוגל משאיר נקודה גם לפני שהתחיל, אז הוא מוסתר עד התור שלו
+        return L;
+      });
+    };
+    var sLineLens = hidePaths(sLines);
+    var sRevLens = hidePaths(sReveal);
+    gsap.set('.story__reveal-all', { opacity: 0 });
+
+    // הקווים נמשכים אחד אחרי השני, וכל קו מקבל זמן לפי האורך שלו
+    var drawInOrder = function (tl, paths, lens, start, total) {
+      var sum = lens.reduce(function (a, b) { return a + b; }, 0);
+      var at = start;
+      paths.forEach(function (p, i) {
+        var d = total * lens[i] / sum;
+        tl.set(p, { visibility: 'visible' }, at);
+        tl.to(p, { strokeDashoffset: 0, duration: d, ease: 'none' }, at);
+        at += d;
+      });
+    };
+
+    // המחט על הקו שמתקעקע עכשיו
+    var storyNeedle = function () {
+      for (var i = 0; i < sReveal.length; i++) {
+        var off = parseFloat(sReveal[i].style.strokeDashoffset) || 0;
+        if (off > 0.5) return sReveal[i].getPointAtLength(sRevLens[i] - off);
+      }
+      return sReveal[sReveal.length - 1].getPointAtLength(sRevLens[sRevLens.length - 1]);
+    };
+
+    var sTl = gsap.timeline({
+      defaults: { ease: 'none' },
+      onUpdate: function () {
+        var p = storyNeedle();
+        sHand.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(32) scale(.95)');
+      }
+    });
+    var showStep = function (i, at) {
+      if (i > 0) sTl.to(sSteps[i - 1], { opacity: 0, y: -24, duration: 0.03 }, at - 0.03);
+      sTl.fromTo(sSteps[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.04 }, at);
+      if (sBars[i]) sTl.to(sBars[i], { scaleX: 1, duration: 0.18 }, at);
+    };
+
+    // 1. רעיון: הסקיצה מציירת את עצמה, ואז ההצללה בעיפרון
+    showStep(0, 0);
+    drawInOrder(sTl, sLines, sLineLens, 0.02, 0.18);
+    sTl.to('.story__pencil', { opacity: 1, duration: 0.07 }, 0.15);
+    // 2. עיצוב: ההצללה נעלמת והקווים הופכים לסטנסיל סגול
+    showStep(1, 0.25);
+    sTl.to('.story__pencil', { opacity: 0, duration: 0.06 }, 0.27)
+      .to('.story__lines', { stroke: '#7a1fb4', strokeWidth: 2.1, duration: 0.06 }, 0.28)
+      .fromTo('.story__visual', { scale: 1 }, { scale: 0.96, duration: 0.08, ease: 'power1.inOut' }, 0.3);
+    // 3. הסטנסיל עובר אל העור
+    showStep(2, 0.42);
+    sTl.to('.story__paper', { fill: '#2a2421', duration: 0.05 }, 0.42)
+      .to('.story__skin', { opacity: 1, duration: 0.08 }, 0.43)
+      .to('.story__lines', { opacity: 0.85, duration: 0.05 }, 0.45)
+      .to('.story__visual', { scale: 1, duration: 0.08, ease: 'power1.inOut' }, 0.44);
+    // 4. מקעקעים: היד עוברת על הקווים והדיו נחשף מתחת למחט
+    showStep(3, 0.58);
+    sTl.to(sHand, { opacity: 1, duration: 0.03 }, 0.58);
+    drawInOrder(sTl, sReveal, sRevLens, 0.6, 0.26);
+    // 5. הקעקוע הגמור
+    if (sSteps[4]) showStep(4, 0.9);
+    sTl.to(sHand, { opacity: 0, duration: 0.03 }, 0.87)
+      .to('.story__reveal-all', { opacity: 1, duration: 0.06 }, 0.88)
+      .to('.story__lines', { opacity: 0, duration: 0.05 }, 0.88)
+      .to({}, { duration: 0.06 }, 0.94); // רגע לנשום בסוף, לפני שהחלק משתחרר
+
+    window.ScrollTrigger.create({
+      trigger: '.story__stage', start: 'top top', end: sPhone ? '+=320%' : '+=420%',
+      pin: true, scrub: 0.6, animation: sTl
+    });
+  }
+
   // הפתיח מוסתר כרגע (בהערה ב-index.html); האנימציות שלו רצות רק אם הוא חוזר
   if (document.querySelector('.hero')) {
     gsap.from('.hero__title, .hero .lead, .hero .actions', { y: 28, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12 });
@@ -569,7 +660,7 @@
     });
   });
 
-  document.querySelectorAll('.how .h2, .faq .h2, .reviews .h2, .contact .h2').forEach(function (h) {
+  document.querySelectorAll('.story .h2, .faq .h2, .reviews .h2, .contact .h2').forEach(function (h) {
     gsap.from(h, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
 
