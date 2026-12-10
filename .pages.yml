@@ -117,6 +117,22 @@ content:
           - name: text
             label: הסבר
             type: text
+      - name: kicker
+        label: שורה קטנה מעל הכותרת
+        type: string
+      - name: final_title
+        label: כותרת השלב האחרון (כשהקעקוע גמור)
+        type: string
+      - name: final_caption
+        label: מה רואים בתמונה
+        type: string
+        description: "למשל: צבעונים · פיין-ליין · ירך"
+      - name: cta_title
+        label: שאלה בסוף החלק
+        type: string
+      - name: cta_button
+        label: הטקסט על כפתור הוואטסאפ
+        type: string
 
   - name: faq
     label: שאלות נפוצות

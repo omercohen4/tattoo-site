@@ -199,7 +199,7 @@
     <!-- "איך זה עובד" כסיפור בגלילה: קעקוע אחד, מהסקיצה ועד הקו האחרון. הטקסטים של השלבים מגיעים מ-content/how.yml -->
     <section class="story" id="how" aria-labelledby="how-title">
       <div class="story__intro">
-        <p class="story__kicker">מהסקיצה הראשונה ועד הקו האחרון</p>
+        {% if how.kicker %}<p class="story__kicker">{{ how.kicker }}</p>{% endif %}
         <h2 class="h2" id="how-title">{{ how.title }}</h2>
       </div>
       <div class="story__stage">
@@ -211,8 +211,8 @@
           </li>{% endfor %}
           <li class="story__step story__step--last">
             <p class="story__n" aria-hidden="true">0{{ how.steps|length + 1 }}</p>
-            <h3 class="story__t">עד הקו האחרון.</h3>
-            <p class="story__p">צבעונים · פיין-ליין · ירך</p>
+            <h3 class="story__t">{{ how.final_title or 'עד הקו האחרון.' }}</h3>
+            {% if how.final_caption %}<p class="story__p">{{ how.final_caption }}</p>{% endif %}
           </li>
         </ol>
         <div class="story__visual">
@@ -251,8 +251,8 @@
         <div class="story__progress" aria-hidden="true">{% for step in how.steps %}<i><b></b></i>{% endfor %}</div>
       </div>
       <div class="story__outro">
-        <p class="story__cta-t">רוצים שגם שלכם יתחיל ככה?</p>
-        <a class="btn" href="https://wa.me/{{ wa_number }}?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8%20%D7%9C%D7%A7%D7%A2%D7%A7%D7%95%D7%A2" target="_blank" rel="noopener">ספרו לי על הרעיון שלכם <span class="sr-only">(נפתח בחלון חדש)</span></a>
+        <p class="story__cta-t">{{ how.cta_title or 'רוצים שגם שלכם יתחיל ככה?' }}</p>
+        <a class="btn" href="https://wa.me/{{ wa_number }}?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8%20%D7%9C%D7%A7%D7%A2%D7%A7%D7%95%D7%A2" target="_blank" rel="noopener">{{ how.cta_button or 'ספרו לי על הרעיון שלכם' }} <span class="sr-only">(נפתח בחלון חדש)</span></a>
       </div>
     </section>
 

@@ -590,6 +590,7 @@
     };
 
     var sTl = gsap.timeline({
+      paused: true, // מתקדם רק לפי הגלילה
       defaults: { ease: 'none' },
       onUpdate: function () {
         var p = storyNeedle();
@@ -628,9 +629,34 @@
       .to('.story__lines', { opacity: 0, duration: 0.05 }, 0.88)
       .to({}, { duration: 0.06 }, 0.94); // רגע לנשום בסוף, לפני שהחלק משתחרר
 
-    window.ScrollTrigger.create({
-      trigger: '.story__stage', start: 'top top', end: sPhone ? '+=320%' : '+=420%',
-      pin: true, scrub: 0.6, animation: sTl
+    // הסיפור רק מתקדם: גלילה למעלה לא מחזירה אותו אחורה. אחרי שהוא נגמר והגולש עבר אותו,
+    // החלק מפסיק להינעץ, כדי שמי שחוזר למעלה יראה את הקעקוע הגמור בלי לגלול שוב דרך כל הסיפור
+    var sDone = 0;
+    var sReleased = false;
+    var sTrigger;
+    var releaseStory = function () {
+      if (sReleased || !sTrigger || window.scrollY < sTrigger.end) return;
+      sReleased = true;
+      var removed = sTrigger.end - sTrigger.start; // הגובה שהנעיצה הוסיפה לעמוד
+      var y = window.scrollY;
+      sTrigger.kill(true);
+      window.scrollTo({ top: y - removed, behavior: 'instant' }); // אותו מקום על המסך, בלי קפיצה
+      window.ScrollTrigger.refresh();
+    };
+    sTrigger = window.ScrollTrigger.create({
+      trigger: '.story__stage', start: 'top top', end: sPhone ? '+=320%' : '+=420%', pin: true,
+      onUpdate: function (self) {
+        if (self.progress <= sDone) return;
+        sDone = self.progress;
+        gsap.to(sTl, {
+          progress: sDone, duration: 0.6, ease: 'power2.out', overwrite: true,
+          onComplete: function () { if (sDone >= 1) releaseStory(); }
+        });
+      },
+      onLeave: function () {
+        sDone = 1;
+        gsap.to(sTl, { progress: 1, duration: 0.3, overwrite: true, onComplete: releaseStory });
+      }
     });
   }
 
