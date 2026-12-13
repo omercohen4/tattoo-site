@@ -703,6 +703,9 @@ html.lb-open { overflow: hidden; }
 .story__t { font-weight: 900; font-size: var(--step-head); line-height: .95; letter-spacing: -0.03em; }
 .story__p { max-width: 36ch; color: #d8d5cf; }
 .story__visual { justify-self: center; width: min(100%, 520px); aspect-ratio: 4 / 5; }
+/* בלי אנימציות רואים רק את הקעקוע הגמור: הנייר, היד ונייר הניגוב מוסתרים */
+html:not(.motion) .story__sheet, html:not(.motion) .story__flap, html:not(.motion) .story__flap-shadow,
+html:not(.motion) .story__hand, html:not(.motion) .story__towel { display: none; }
 .story__visual svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .story__progress { display: none; }
 .story__outro { padding: clamp(48px, 6vw, 96px) var(--m) 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
@@ -710,11 +713,15 @@ html.lb-open { overflow: hidden; }
 .story__buzz { animation: buzz .06s steps(2) infinite; }
 
 /* מצב סיפור: החלק תופס מסך שלם, השלבים יושבים זה על זה ומתחלפים */
-.motion .story__stage { height: 100svh; padding-top: var(--bar-h); }
+.motion .story__stage {
+  height: 100svh; padding-top: var(--bar-h);
+  background: radial-gradient(ellipse at 30% 55%, #1c1917 0%, var(--bg) 62%);   /* במה כהה, כמו תאורת סטודיו */
+}
 .motion .story__steps { position: relative; height: 280px; gap: 0; }
 .motion .story__step { position: absolute; inset: 0; justify-content: center; opacity: 0; }
 .motion .story__step--last { display: flex; }
-.motion .story__visual { width: auto; height: min(calc(100svh - var(--bar-h) - 64px), 760px); }
+.motion .story__visual { width: auto; height: min(calc(100svh - var(--bar-h) - 40px), 860px); }
+.motion .story__visual { border-radius: 8px; box-shadow: 0 30px 70px rgba(0, 0, 0, .55); }
 .motion .story__progress { display: flex; gap: 8px; position: absolute; bottom: 28px; right: var(--m); }
 .story__progress i { width: 28px; height: 2px; background: #3a3836; }
 .story__progress b { display: block; width: 100%; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: right; }
@@ -723,7 +730,7 @@ html.lb-open { overflow: hidden; }
   .story__stage { grid-template-columns: 1fr; }
   .story__visual { order: -1; width: min(100%, 420px); }
   .motion .story__stage { grid-template-rows: auto auto; align-content: center; gap: 16px; padding-bottom: 24px; }
-  .motion .story__visual { height: min(54svh, 520px); }
+  .motion .story__visual { height: auto; width: calc(100% + 2 * var(--m)); margin-inline: calc(var(--m) * -1); max-height: 60svh; }
   .motion .story__steps { height: 200px; }
   .motion .story__step { justify-content: flex-start; gap: 6px; }
   .motion .story__t { font-size: 2.3rem; }

@@ -227,23 +227,33 @@
           </li>
         </ol>
         <div class="story__visual">
-          <svg viewBox="0 0 500 625" role="img" aria-label="קעקוע צבעונים: מסקיצה בעיפרון, לסטנסיל סגול על העור, ועד הקעקוע הגמור">
+          <svg viewBox="0 0 500 625" role="img" aria-label="קעקוע צבעונים: סקיצה בעיפרון הופכת לסטנסיל, נייר הסטנסיל מתקלף מהעור, המחט מקעקעת קו אחרי קו, ניגוב, והקעקוע הגמור">
             <defs>
               <clipPath id="story-clip"><rect width="500" height="625" rx="8"/></clipPath>
+              <clipPath id="story-sheet-clip"><polygon class="story__sheet-shape" points="0,0 500,0 500,625 0,625"/></clipPath>
+              <clipPath id="story-wipe-clip"><rect class="story__wipe-rect" x="0" y="0" width="500" height="625"/></clipPath>
               <mask id="story-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="625">
                 <g class="story__reveal" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">{% include '_story_lines.html' %}</g>
                 <rect class="story__reveal-all" width="500" height="625" fill="#fff"/>
               </mask>
+              <linearGradient id="story-flap" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9e5dc"/><stop offset="1" stop-color="#c9c3b8"/>
+              </linearGradient>
+              <radialGradient id="story-vignette" cx=".5" cy=".45" r=".75">
+                <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
+              </radialGradient>
+              <pattern id="story-grain" width="160" height="160" patternUnits="userSpaceOnUse"><image href="assets/img/story/grain.png" width="160" height="160"/></pattern>
             </defs>
             <g clip-path="url(#story-clip)">
-              <rect class="story__paper" width="500" height="625" fill="#f4f1ea"/>
-              <image class="story__pencil" href="assets/img/story/pencil.jpg" width="500" height="625" opacity="0"/>
-              <image class="story__skin" href="assets/img/story/skin.jpg" width="500" height="625" opacity="0"/>
-              <g class="story__lines" fill="none" stroke="#4a4744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{% include '_story_lines.html' %}</g>
-              <image class="story__final" href="assets/img/story/final.jpg" width="500" height="625" mask="url(#story-reveal)"/>
-            </g>
-            <g class="story__hand" opacity="0">
-              <g class="story__buzz">
+              <!-- העור, וכל מה שקורה עליו. "המצלמה" מתקרבת ומתרחקת על הקבוצה הזו -->
+              <g class="story__cam">
+                <image class="story__skin" href="assets/img/story/skin.jpg" width="500" height="625"/>
+                <g class="story__transfer" fill="none" stroke="#7a1fb4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0">{% include '_story_lines.html' %}</g>
+                <image class="story__final" href="assets/img/story/final.jpg" width="500" height="625" mask="url(#story-reveal)"/>
+                <image class="story__redness" href="assets/img/story/redness.png" width="500" height="625" opacity="0"/>
+                <g clip-path="url(#story-wipe-clip)"><image class="story__smudge" href="assets/img/story/smudge.png" width="500" height="625" mask="url(#story-reveal)" opacity="0"/></g>
+                <g class="story__hand" opacity="0">
+                  <g class="story__buzz">
                 <rect class="hand__body" x="98" y="-11" width="64" height="22" rx="9"/>
                 <rect class="hand__ring" x="92" y="-9.5" width="8" height="19" rx="2"/>
                 <rect class="hand__grip" x="40" y="-8" width="54" height="16" rx="4"/>
@@ -256,6 +266,27 @@
                 <path class="hand__glove" d="M122 16 C 106 18, 84 18, 68 14 C 58 11, 58 2, 66 1 C 86 0, 108 2, 124 4 Z"/>
                 <path class="hand__glove" d="M134 40 C 118 42, 96 38, 86 30 C 80 24, 84 18, 92 18 C 106 20, 120 24, 136 26 Z"/>
               </g>
+                </g>
+              </g>
+              <!-- נייר הסקיצה, שהופך לנייר סטנסיל ומתקלף מהעור -->
+              <g class="story__sheet" clip-path="url(#story-sheet-clip)">
+                <rect class="story__paper" width="500" height="625" fill="#f4f1ea"/>
+                <image class="story__pencil" href="assets/img/story/pencil.jpg" width="500" height="625" opacity="0"/>
+                <g class="story__lines" fill="none" stroke="#4a4744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{% include '_story_lines.html' %}</g>
+              </g>
+              <polygon class="story__flap-shadow" points="" fill="#000" opacity=".28"/>
+              <polygon class="story__flap" points="" fill="url(#story-flap)"/>
+              <!-- נייר הניגוב -->
+              <g class="story__towel" opacity="0">
+                <ellipse cx="10" cy="14" rx="62" ry="130" fill="#000" opacity=".28"/>
+                <path d="M-48 -118 C -30 -134, 6 -124, 24 -130 C 40 -126, 52 -110, 50 -88 C 58 -40, 46 0, 56 46 C 60 84, 48 112, 30 124 C 6 132, -18 120, -36 128 C -54 118, -60 90, -52 60 C -62 20, -50 -20, -58 -60 C -60 -90, -58 -106, -48 -118 Z" fill="#fbfaf7" stroke="#d6d0c5" stroke-width="1.5"/>
+                <path d="M-48 -118 C -30 -134, 6 -124, 24 -130 C 40 -126, 52 -110, 50 -88 C 30 -96, -10 -100, -48 -118 Z" fill="#ebe7df"/>
+                <path d="M-36 -86 C -18 -50, -32 -6, -16 34 M12 -100 C 28 -48, 8 0, 22 58 M-40 74 C -18 88, 10 82, 34 96 M-20 -20 C 0 -24, 18 -14, 34 -20" fill="none" stroke="#ddd7cc" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- עוד עבודות, בסוף -->
+              {% for item in works if item.type == 'tattoo' %}{% if loop.index <= 4 %}<image class="story__more" href="{{ item.src }}" width="500" height="625" preserveAspectRatio="xMidYMid slice" opacity="0"/>{% endif %}{% endfor %}
+              <rect class="story__grain" width="500" height="625" fill="url(#story-grain)" opacity=".07"/>
+              <rect width="500" height="625" fill="url(#story-vignette)" pointer-events="none"/>
             </g>
           </svg>
         </div>
@@ -374,6 +405,7 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/main.js?v={{ main_js_version }}" defer></script>
+  <script src="assets/js/story.js?v={{ story_js_version }}" defer></script>
   <script src="assets/js/a11y.js?v={{ a11y_js_version }}" defer></script>
 {% include '_preview_badge.html' %}
 </body>
