@@ -207,6 +207,28 @@
       </div>
     </section>
 
+    <!-- סיפור בגלילה: סרטון של תהליך קעקוע שמתנגן לפי הגלילה, ונגמר בקעקוע אמיתי של סהר.
+         הסרטון הוא המחשה כללית של התהליך; רק התמונה בסוף היא עבודה של סהר -->
+    <section class="reel" aria-labelledby="reel-title">
+      <div class="reel__stage">
+        <canvas class="reel__canvas" aria-hidden="true"></canvas>
+        <div class="reel__shade" aria-hidden="true"></div>
+        <figure class="reel__final">
+          <img src="assets/reel/final.jpg" width="820" height="1025" loading="lazy" alt="קעקוע בלאק-וורק של סוסון ים עם גולגולת על האמה, עבודה של סהר">
+        </figure>
+        <h2 class="sr-only" id="reel-title">מהסקיצה הראשונה ועד הקו האחרון</h2>
+        <ol class="reel__caps">
+          <li class="reel__cap"><p class="reel__t">מתחילים ברעיון.</p><p class="reel__p">כל קעקוע מתחיל בסקיצה.</p></li>
+          <li class="reel__cap"><p class="reel__t">הסטנסיל על העור.</p><p class="reel__p">בודקים מיקום וגודל, עד שזה יושב בדיוק.</p></li>
+          <li class="reel__cap"><p class="reel__t">קו אחרי קו.</p><p class="reel__p">עבודה מדויקת, נקייה וסטרילית.</p></li>
+          <li class="reel__cap"><p class="reel__t">והקעקוע מתעורר לחיים.</p><p class="reel__p">צל, עומק ופרטים.</p></li>
+          <li class="reel__cap reel__cap--final"><p class="reel__t">עד הקו האחרון.</p><p class="reel__p">קעקוע של סהר · סוסון ים וגולגולת</p>
+            <a class="btn" href="https://wa.me/{{ wa_number }}?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8%20%D7%9C%D7%A7%D7%A2%D7%A7%D7%95%D7%A2" target="_blank" rel="noopener">רוצים שגם שלכם יתחיל ככה? <span class="sr-only">(נפתח בחלון חדש)</span></a></li>
+        </ol>
+        <div class="reel__progress" aria-hidden="true"><b></b></div>
+      </div>
+    </section>
+
     <section class="how" id="how" aria-labelledby="how-title">
       <h2 class="h2" id="how-title">{{ how.title }}</h2>
       <ol class="how__list">{% for step in how.steps %}
@@ -324,6 +346,7 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/main.js?v={{ main_js_version }}" defer></script>
+  <script src="assets/js/reel.js?v={{ reel_js_version }}" defer></script>
   <script src="assets/js/a11y.js?v={{ a11y_js_version }}" defer></script>
 {% include '_preview_badge.html' %}
 </body>
