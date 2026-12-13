@@ -108,6 +108,16 @@
     .fromTo(finalFig, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.1, ease: 'power2.out' }, VIDEO_END + 0.01)
     .to({}, { duration: 0.04 }, 0.96); // רגע לנשום בסוף
 
+  // "גללו להמשך": מוצג בתחילת הסצנה, נעלם כשמתחילים לגלול, וחוזר אם הגולש נעצר באמצע לשלוש שניות
+  var hint = reel.querySelector('.reel__hint');
+  var idle;
+  var showHint = function (on) { if (hint) hint.classList.toggle('is-on', on); };
+  var nudge = function () {
+    clearTimeout(idle);
+    if (done >= 0.97) { showHint(false); return; }
+    idle = setTimeout(function () { showHint(true); }, 3000);
+  };
+
   // רק מתקדם: גלילה למעלה לא מחזירה אחורה. כשהסצנה נגמרת והגולש עבר אותה, היא משתחררת
   var done = 0;
   var released = false;
@@ -123,7 +133,11 @@
   };
   trigger = ST.create({
     trigger: '.reel__stage', start: 'top top', end: phone ? '+=450%' : '+=550%', pin: true,
+    onEnter: function () { if (done < 0.03) showHint(true); nudge(); },
+    onLeaveBack: function () { showHint(false); clearTimeout(idle); },
     onUpdate: function (self) {
+      if (self.progress > 0.03) showHint(false);
+      nudge();
       if (self.progress <= done) return;
       done = self.progress;
       loadAll();
@@ -134,6 +148,8 @@
     },
     onLeave: function () {
       done = 1;
+      showHint(false);
+      clearTimeout(idle);
       gsap.to(tl, { progress: 1, duration: 0.3, overwrite: true, onComplete: release });
     }
   });
