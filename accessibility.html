@@ -24,7 +24,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=04e5ba2b">
+  <link rel="stylesheet" href="assets/css/style.css?v=c4ace5b1">
 </head>
 <body class="page">
   <a class="skip" href="#main">דלג לתוכן</a>
@@ -128,5 +128,20 @@
 
 
   <script src="assets/js/a11y.js?v=01fb4ca0" defer></script>
+  <script>
+    // תווית "תצוגה מקדימה": מופיעה רק בכתובות התצוגה של Cloudflare (pages.dev), אף פעם לא באתר האמיתי
+    (function () {
+      var host = location.hostname;
+      if (!/\.pages\.dev$/.test(host)) return;
+      var parts = host.split('.');
+      var branch = parts.length > 3 ? parts[0] : 'main';
+      var tag = document.createElement('div');
+      tag.className = 'preview-badge';
+      tag.setAttribute('role', 'note');
+      tag.textContent = 'תצוגה מקדימה · ' + branch + ' · לא האתר האמיתי';
+      document.body.appendChild(tag);
+    })();
+  </script>
+
 </body>
 </html>

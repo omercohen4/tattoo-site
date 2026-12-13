@@ -1,0 +1,14 @@
+  <script>
+    // תווית "תצוגה מקדימה": מופיעה רק בכתובות התצוגה של Cloudflare (pages.dev), אף פעם לא באתר האמיתי
+    (function () {
+      var host = location.hostname;
+      if (!/\.pages\.dev$/.test(host)) return;
+      var parts = host.split('.');
+      var branch = parts.length > 3 ? parts[0] : 'main';
+      var tag = document.createElement('div');
+      tag.className = 'preview-badge';
+      tag.setAttribute('role', 'note');
+      tag.textContent = 'תצוגה מקדימה · ' + branch + ' · לא האתר האמיתי';
+      document.body.appendChild(tag);
+    })();
+  </script>
