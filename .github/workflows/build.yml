@@ -13,7 +13,6 @@ on:
       - 'assets/img/work/**'
       - 'assets/css/**'
       - 'assets/js/**'
-      - 'assets/img/story/**'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 

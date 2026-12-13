@@ -186,7 +186,6 @@ def main():
         css_version=asset_version('assets/css/style.css'),
         a11y_js_version=asset_version('assets/js/a11y.js'),
         main_js_version=asset_version('assets/js/main.js'),
-        story_js_version=asset_version('assets/js/story.js'),
     )
     with open(path('accessibility.html'), 'w', encoding='utf-8') as f:
         f.write(env.get_template('accessibility.html').render(**shared))

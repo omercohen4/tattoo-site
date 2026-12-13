@@ -398,8 +398,7 @@
       st.kill();
     });
     gsap.globalTimeline.getChildren(true, true, true).forEach(function (t) { t.progress(1); });
-    document.documentElement.classList.remove('intro', 'motion');
-    gsap.set('.story__step', { clearProps: 'opacity,transform' });
+    document.documentElement.classList.remove('intro');
     var h = document.querySelector('.hand');
     if (h) h.classList.remove('is-working');
   };
@@ -570,7 +569,7 @@
     });
   });
 
-  document.querySelectorAll('.story .h2, .faq .h2, .reviews .h2, .contact .h2').forEach(function (h) {
+  document.querySelectorAll('.how .h2, .faq .h2, .reviews .h2, .contact .h2').forEach(function (h) {
     gsap.from(h, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
 
