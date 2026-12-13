@@ -38,4 +38,4 @@ python3 tools/build.py
 
 - הביקורות בחלק "מה אומרים עליי" זמניות. להחליף בביקורות אמיתיות
 - המשפטים שגוגל מציג (`description`, `og:description` ובלוק `application/ld+json`) נמצאים ב-`templates/index.html`, לא בפאנל
-- כשיהיה דומיין: לעדכן את הכתובת ב-`canonical`, ב-`og:url`, ב-`og:image`, בבלוק `application/ld+json`, ב-`robots.txt` וב-`sitemap.xml`, ואת `ROOT_PATH` ב-`tools/build.py` ל-`'/'`
+- האתר יושב ב-`https://sahartzaigtattoo.com/` (הדומיין ב-Cloudflare, הרשומות מפנות ל-GitHub Pages, וקובץ `CNAME` אומר ל-GitHub מה הדומיין). אם הכתובת משתנה: `canonical`, `og:url`, `og:image`, בלוקי `application/ld+json`, `robots.txt`, `sitemap.xml` ו-`ROOT_PATH` ב-`tools/build.py`
