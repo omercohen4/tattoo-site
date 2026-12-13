@@ -12,7 +12,7 @@
   if (!reel || !gsap || !ST || calm) return;
   gsap.registerPlugin(ST);
 
-  var COUNT = 120;
+  var COUNT = 132;
   var VIDEO_END = 0.8;      // החלק של הגלילה שבו מתנגן הסרטון; אחריו התמונה של סהר
   var phone = window.matchMedia('(max-width: 760px)').matches;
   var dir = 'assets/reel/' + (phone ? 'tall' : 'wide') + '/';
@@ -97,7 +97,8 @@
   var tl = gsap.timeline({ paused: true, defaults: { ease: 'none' }, onUpdate: function () { draw(Math.round(st.frame)); } });
   tl.to(st, { frame: COUNT - 1, duration: VIDEO_END }, 0)
     .to(bar, { scaleX: 1, duration: 1 }, 0);
-  var capAt = [0, 0.2, 0.4, 0.6, 0.86];
+  // מתי מופיע כל כיתוב: לפי תחילת הסצנה בסרטון (סקיצה, סטנסיל, מחט, הקעקוע מתמלא), ובסוף התמונה של סהר
+  var capAt = [0, 3 / 11, 5 / 11, 8 / 11].map(function (t) { return t * VIDEO_END; }).concat([0.86]);
   caps.forEach(function (cap, i) {
     var at = capAt[i];
     tl.fromTo(cap, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.03, ease: 'power2.out' }, at);
