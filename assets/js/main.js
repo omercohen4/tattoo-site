@@ -573,6 +573,23 @@
     gsap.from(h, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
 
+  // קו דק בין החלקים, שנמשך מהצד לצד בזמן הגלילה
+  document.querySelectorAll('.rule span').forEach(function (line) {
+    gsap.fromTo(line, { scaleX: 0 }, {
+      scaleX: 1, ease: 'none',
+      scrollTrigger: { trigger: line, start: 'top 95%', end: 'top 55%', scrub: 0.6 }
+    });
+  });
+
+  // הביקורות נכנסות אחת אחרי השנייה
+  var revCards = document.querySelectorAll('.review');
+  if (revCards.length) {
+    gsap.from(revCards, {
+      x: -40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12,
+      scrollTrigger: { trigger: '.reviews__list', start: 'top 85%', once: true }
+    });
+  }
+
   gsap.from('.contact__phone', {
     y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
     scrollTrigger: { trigger: '.contact__phone', start: 'top 90%', once: true }
