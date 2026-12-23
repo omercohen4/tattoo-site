@@ -748,3 +748,61 @@ html.lb-open { overflow: hidden; }
   .motion .reel__caps { bottom: 112px; height: 200px; }
   .motion .reel__t { font-size: 2.4rem; }
 }
+
+/* ===== עיצוב "פיין": כתב לבן, דק וגדול, כותרות באנגלית (ניסיון לפי הדוגמה של סהר) ===== */
+@font-face {
+  font-family: 'Cormorant Garamond'; font-weight: 300; font-style: normal; font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+}
+:root { --serif: 'Cormorant Garamond', 'Times New Roman', serif; --bar-bg: #0e0d0c; --tattoo-ink: #f2efe9; }
+
+/* הפס העליון: כהה, עם השם באותיות דקות במקום החתימה */
+.bar { border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.bar__name .sig { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.hand-layer { display: none !important; }
+.bar__word {
+  font-family: var(--serif); font-weight: 300; text-transform: uppercase; direction: ltr;
+  font-size: clamp(1.45rem, 1rem + 1.5vw, 2.3rem); letter-spacing: .14em; line-height: 1; color: #f2efe9;
+}
+.bar__tag { color: rgba(242, 239, 233, .75); font-weight: 300; }
+.bar__logo { filter: invert(1) brightness(.95); }
+.menu-btn span { background: #f2efe9; }
+
+/* הכותרת הראשית: כמו בדוגמה, אותיות גדולות, דקות ומרווחות, בתוך מסגרת קו דק */
+.work__head { padding: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 48px); align-items: center; text-align: center; }
+.work__head::after {
+  content: ""; position: absolute; z-index: -1; inset: 16px; inset-inline-start: calc(var(--m) * -1 + 16px);
+  border: 1px solid rgba(255, 255, 255, .45); pointer-events: none;
+}
+.work__title {
+  font-family: var(--serif); font-weight: 300; text-transform: uppercase; direction: ltr;
+  font-size: clamp(2.9rem, 1.6rem + 4.4vw, 6rem); line-height: 1.02; letter-spacing: .08em; max-width: 9ch;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .6);
+}
+.work__sub { font-weight: 300; font-size: var(--step-lead); line-height: 1.45; max-width: 24ch; color: #eceae6; }
+.work__note { font-size: var(--step-body); color: #bdb8b0; max-width: none; }
+.intro .work__sub { visibility: hidden; }
+
+/* כותרות החלקים: אנגלית גדולה ודקה, ומתחתיה הכותרת בעברית בכתב דק */
+.h2 { font-weight: 300; letter-spacing: 0; line-height: 1; display: flex; flex-direction: column; gap: 14px; }
+.h2__en {
+  font-family: var(--serif); font-weight: 300; text-transform: uppercase; letter-spacing: .1em;
+  font-size: clamp(2.6rem, 1.4rem + 4vw, 5.25rem); line-height: 1; direction: ltr; align-self: flex-start;
+}
+.h2__he { font-size: var(--step-lead); font-weight: 300; letter-spacing: .02em; color: #cfcac2; }
+
+/* כל השאר: דק במקום עבה */
+.how__verb { font-weight: 300; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); letter-spacing: 0; line-height: 1.1; }
+.menu__nav a { font-weight: 300; letter-spacing: 0; }
+.reel__t { font-weight: 300; letter-spacing: 0; }
+.contact__phone {
+  font-family: var(--serif); font-weight: 300; letter-spacing: .06em;
+  background: transparent; color: #f2efe9; border: 1px solid rgba(255, 255, 255, .55); border-radius: 0;
+}
+.contact__phone:hover { background: #f2efe9; color: #0e0d0c; }
+.tabs button { font-weight: 300; }
+html.a11y-font .bar__word, html.a11y-font .work__title, html.a11y-font .h2__en, html.a11y-font .contact__phone { font-family: 'Heebo', system-ui, sans-serif !important; letter-spacing: .04em; }
