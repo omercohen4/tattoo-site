@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/heebo-hebrew-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pirata-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v={{ css_version }}">
 
   <!-- שם האתר שגוגל מציג מעל הכתובת בתוצאות החיפוש -->
@@ -72,7 +72,6 @@
 {% include '_skip.html' %}
   <header class="bar">
     <a class="bar__name" href="#top" aria-label="Sahar Tzaig, Tattoo Artist, לראש העמוד">
-      <span class="bar__word" lang="en" aria-hidden="true">Sahar Tzaig</span>
       <svg class="sig" viewBox="3 37 869 203" aria-hidden="true" focusable="false">
         <defs><clipPath id="ink-clip"><rect class="sig__clip" x="0" y="0" width="879" height="300"/></clipPath></defs>
         <g class="sig__stencil">
@@ -160,15 +159,7 @@
       </div>
     </section>
     ===== סוף החלק הראשון ===== -->
-    <!-- שער: תמונה על כל המסך, מסגרת קו דקה ושם גדול באותיות דקות (בהשראת הגלריה של הדס לפידות) -->
-    <section class="cover" id="top">
-      <div class="cover__in">
-        <img class="cover__logo" src="assets/img/logo-white.webp" width="140" height="160" alt="">
-        <p class="cover__kicker" lang="en">Tattoo artist · Ramat Gan</p>
-        <h1 class="cover__title"><span lang="en" dir="ltr">Sahar<span class="cover__dot"> . </span>Tzaig</span><span class="sr-only">, מקעקע ברמת גן: קעקועים בעיצוב אישי, מהסקיצה הראשונה ועד הקו האחרון</span></h1>
-        <a class="cover__cta" href="#work" lang="en">View gallery</a>
-      </div>
-    </section>
+    <h1 class="sr-only" id="top">Sahar Tzaig, מקעקע ברמת גן: קעקועים בעיצוב אישי, מהסקיצה הראשונה ועד הקו האחרון</h1>
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="work__side">
@@ -176,8 +167,7 @@
           <figure class="work__portrait">
             <img src="assets/img/sahar-portrait.jpg" srcset="assets/img/sahar-portrait-460.jpg 460w, assets/img/sahar-portrait.jpg 1048w" sizes="(max-width: 760px) 140px, 230px" width="1048" height="1310" fetchpriority="high" alt="סהר מקעקע בסטודיו, רכון מעל הלקוח עם מכונת הקעקועים">
           </figure>
-          <h2 class="work__title" id="work-title" lang="en"><span class="sr-only" lang="he">עבודות: </span>Sahar Tzaig Tattoo</h2>
-          <p class="work__sub">{{ gallery.title }}</p>
+          <h2 class="work__title" id="work-title"><span class="sr-only">עבודות: </span>{{ gallery.title }}</h2>
           <p class="work__note">{{ gallery.note | nl2br }}</p>
         </div>
         <div class="work__controls">
@@ -193,7 +183,7 @@
         <li class="work__item{% if item.offset and not item.hidden %} is-offset{% endif %}" data-style="{{ item.type }}"{% if item.hidden %} hidden{% endif %}>
           <figure>
             <div class="work__media">
-              <img src="{{ item.src }}" srcset="{{ item.srcset }}" sizes="(max-width: 760px) calc(50vw - 20px), calc((100vw - 88px) / 4)" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" alt="{{ item.alt }}">
+              <img src="{{ item.src }}" srcset="{{ item.srcset }}" sizes="(max-width: 760px) calc(50vw - 22px), calc((100vw - 64px) * .29)" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" alt="{{ item.alt }}">
               <button class="work__zoom" type="button" aria-label="הגדלת התמונה: {{ item.alt }}" aria-haspopup="dialog"></button>
             </div>
           </figure>
@@ -211,14 +201,14 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about__text" data-reveal-group>
-        <h2 class="h2" id="about-title" data-reveal><span class="h2__en" lang="en">About</span><span class="h2__he">{{ about.title }}</span></h2>
+        <h2 class="h2" id="about-title" data-reveal>{{ about.title }}</h2>
         <p class="lead" data-reveal>{{ about.lead }}</p>{% for p in about.paragraphs %}
         <p data-reveal>{{ p }}</p>{% endfor %}
       </div>
     </section>
 
     <section class="how" id="how" aria-labelledby="how-title">
-      <h2 class="h2" id="how-title"><span class="h2__en" lang="en">The Process</span><span class="h2__he">{{ how.title }}</span></h2>
+      <h2 class="h2" id="how-title">{{ how.title }}</h2>
       <ol class="how__list">{% for step in how.steps %}
         <li data-reveal-group>
           <span class="how__verb" data-reveal>{{ step.title }}</span>
@@ -228,7 +218,7 @@
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title">
-      <h2 class="h2" id="faq-title"><span class="h2__en" lang="en">Questions</span><span class="h2__he">{{ faq.title }}</span></h2>
+      <h2 class="h2" id="faq-title">{{ faq.title }}</h2>
       <div class="faq__list">{% for q in faq.questions %}
         <div class="faq__item" data-reveal-group>
           <h3 data-reveal>{{ q.question }}</h3>
@@ -239,7 +229,7 @@
 
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews__head">
-        <h2 class="h2" id="reviews-title"><span class="h2__en" lang="en">Reviews</span><span class="h2__he">{{ reviews.title }}</span></h2>
+        <h2 class="h2" id="reviews-title">{{ reviews.title }}</h2>
         <div class="reviews__nav">
           <button type="button" class="pager__arrow" data-review="prev" aria-label="הביקורת הקודמת"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button type="button" class="pager__arrow" data-review="next" aria-label="הביקורת הבאה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -258,7 +248,7 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__main">
-        <h2 class="h2" id="contact-title"><span class="h2__en" lang="en">Contact</span><span class="h2__he">{{ contact.title }}</span></h2>
+        <h2 class="h2" id="contact-title">{{ contact.title }}</h2>
         <a class="contact__phone" dir="ltr" href="https://wa.me/{{ wa_number }}?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8%20%D7%9C%D7%A7%D7%A2%D7%A7%D7%95%D7%A2" target="_blank" rel="noopener"><span class="sr-only">וואטסאפ: </span>{{ contact.phone }} <span class="sr-only">(נפתח בחלון חדש)</span></a>
       </div>
       <ul class="contact__details">

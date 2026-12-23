@@ -11,7 +11,7 @@
   var items = work ? Array.prototype.slice.call(work.querySelectorAll('.work__item')) : [];
 
   // סינון: קעקועים או ציורים, 6 עבודות בכל עמוד. כשאין עבודות בסוג שנבחר, מופיעה הודעה במקומן
-  var PER_PAGE = 8;
+  var PER_PAGE = 6;
   var empty = work ? work.querySelector('.work__empty') : null;
   var pager = work ? work.querySelector('.pager') : null;
   var pagerCount = pager ? pager.querySelector('.pager__count') : null;
@@ -520,7 +520,7 @@
       gsap.set(portrait.querySelector('img'), { scale: 1.25 });
     }
     if (split) gsap.set(split.inner, { yPercent: 115 });
-    gsap.set('.work__sub, .work__note, .work__controls', { y: 24, opacity: 0 });
+    gsap.set('.work__note, .work__controls', { y: 24, opacity: 0 });
     gsap.set(media, { y: 70, opacity: 0 });
     document.documentElement.classList.remove('intro');
 
@@ -534,8 +534,7 @@
       tl.to(split.inner, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.12 }, 0.45)
         .add(split.restore);
     }
-    tl.to('.work__sub', { y: 0, opacity: 1, duration: 0.8 }, 0.85)
-      .to('.work__note', { y: 0, opacity: 1, duration: 0.8 }, 0.95)
+    tl.to('.work__note', { y: 0, opacity: 1, duration: 0.8 }, 0.95)
       .to('.work__controls', { y: 0, opacity: 1, duration: 0.8 }, 1.05)
       .to(media, { y: 0, opacity: 1, duration: 1, stagger: 0.1, clearProps: 'transform' }, 1.1);
   }

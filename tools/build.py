@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK_DIR = 'assets/img/work'
 SIZES_DIR = 'assets/img/sizes'   # גרסאות קטנות של התמונות, לטלפונים. נוצרות אוטומטית
 SIZES = (460, 690)
-PER_PAGE = 8                      # כמו בגלריה ב-main.js
+PER_PAGE = 6                      # כמו בגלריה ב-main.js
 # הכתובת שבה האתר יושב, מתחת לדומיין (sahartzaigtattoo.com)
 ROOT_PATH = '/'
 W, H = 920, 1150
