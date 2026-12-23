@@ -79,7 +79,7 @@
       (window.workEntrances || []).forEach(function (t) { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
       gsap.set(items.map(function (li) { return li.querySelector('.work__media'); }), { clearProps: 'opacity,transform' });
     }
-    var shift = 48 * dir; // בעברית "הבא" נמצא משמאל: הישנות יוצאות ימינה, החדשות נכנסות משמאל
+    var shift = 48 * dir; // "הבא" נמצא מימין: בעמוד הבא הישנות יוצאות שמאלה והחדשות נכנסות מימין
     var outgoing = visibleMedia();
     var wasInsideList = toListStart || list.getBoundingClientRect().top < controls.getBoundingClientRect().top;
     var target = null;
@@ -122,7 +122,7 @@
       var step = e.target.closest('.pager button');
       if (step && !step.disabled) {
         var forward = step.dataset.page === 'next';
-        transition(function () { current.page += forward ? 1 : -1; }, true, forward ? 1 : -1);
+        transition(function () { current.page += forward ? 1 : -1; }, true, forward ? -1 : 1);
       }
     });
   }
