@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/heebo-hebrew-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pirata-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v={{ css_version }}">
 
   <!-- שם האתר שגוגל מציג מעל הכתובת בתוצאות החיפוש -->
@@ -72,7 +72,6 @@
 {% include '_skip.html' %}
   <header class="bar">
     <a class="bar__name" href="#top" aria-label="Sahar Tzaig, Tattoo Artist, לראש העמוד">
-      <span class="bar__word" lang="en" aria-hidden="true">Sahar Tzaig</span>
       <svg class="sig" viewBox="3 37 869 203" aria-hidden="true" focusable="false">
         <defs><clipPath id="ink-clip"><rect class="sig__clip" x="0" y="0" width="879" height="300"/></clipPath></defs>
         <g class="sig__stencil">
@@ -168,8 +167,7 @@
           <figure class="work__portrait">
             <img src="assets/img/sahar-portrait.jpg" srcset="assets/img/sahar-portrait-460.jpg 460w, assets/img/sahar-portrait.jpg 1048w" sizes="(max-width: 760px) 140px, 230px" width="1048" height="1310" fetchpriority="high" alt="סהר מקעקע בסטודיו, רכון מעל הלקוח עם מכונת הקעקועים">
           </figure>
-          <h2 class="work__title" id="work-title" lang="en"><span class="sr-only" lang="he">עבודות: </span>Sahar Tzaig Tattoo</h2>
-          <p class="work__sub">{{ gallery.title }}</p>
+          <h2 class="work__title" id="work-title"><span class="sr-only">עבודות: </span>{{ gallery.title }}</h2>
           <p class="work__note">{{ gallery.note | nl2br }}</p>
         </div>
         <div class="work__controls">
@@ -203,37 +201,14 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about__text" data-reveal-group>
-        <h2 class="h2" id="about-title" data-reveal><span class="h2__en" lang="en">About</span><span class="h2__he">{{ about.title }}</span></h2>
+        <h2 class="h2" id="about-title" data-reveal>{{ about.title }}</h2>
         <p class="lead" data-reveal>{{ about.lead }}</p>{% for p in about.paragraphs %}
         <p data-reveal>{{ p }}</p>{% endfor %}
       </div>
     </section>
 
-    <!-- סיפור בגלילה: סרטון של תהליך קעקוע שמתנגן לפי הגלילה, ונגמר בקעקוע אמיתי של סהר.
-         הסרטון הוא המחשה כללית של התהליך; רק התמונה בסוף היא עבודה של סהר -->
-    <section class="reel" aria-labelledby="reel-title">
-      <div class="reel__stage">
-        <canvas class="reel__canvas" aria-hidden="true"></canvas>
-        <div class="reel__shade" aria-hidden="true"></div>
-        <figure class="reel__final">
-          <img src="assets/reel/final.jpg" width="820" height="1025" loading="lazy" alt="קעקוע בלאק-וורק של סוסון ים עם גולגולת על האמה, עבודה של סהר">
-        </figure>
-        <h2 class="sr-only" id="reel-title">מהסקיצה הראשונה ועד הקו האחרון</h2>
-        <ol class="reel__caps">
-          <li class="reel__cap"><p class="reel__t">מתחילים ברעיון.</p><p class="reel__p">כל קעקוע מתחיל בסקיצה.</p></li>
-          <li class="reel__cap"><p class="reel__t">הסטנסיל על העור.</p><p class="reel__p">בודקים מיקום וגודל, עד שזה יושב בדיוק.</p></li>
-          <li class="reel__cap"><p class="reel__t">קו אחרי קו.</p><p class="reel__p">עבודה מדויקת, נקייה וסטרילית.</p></li>
-          <li class="reel__cap"><p class="reel__t">והקעקוע מתעורר לחיים.</p><p class="reel__p">צל, עומק ופרטים.</p></li>
-          <li class="reel__cap reel__cap--final"><p class="reel__t">עד הקו האחרון.</p><p class="reel__p">קעקוע של סהר · סוסון ים וגולגולת</p>
-            <a class="btn" href="https://wa.me/{{ wa_number }}?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8%20%D7%9C%D7%A7%D7%A2%D7%A7%D7%95%D7%A2" target="_blank" rel="noopener">רוצים שגם שלכם יתחיל ככה? <span class="sr-only">(נפתח בחלון חדש)</span></a></li>
-        </ol>
-        <p class="reel__hint" aria-hidden="true"><span class="reel__hint-t">גללו להמשך</span><span class="reel__hint-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></p>
-        <div class="reel__progress" aria-hidden="true"><b></b></div>
-      </div>
-    </section>
-
     <section class="how" id="how" aria-labelledby="how-title">
-      <h2 class="h2" id="how-title"><span class="h2__en" lang="en">The Process</span><span class="h2__he">{{ how.title }}</span></h2>
+      <h2 class="h2" id="how-title">{{ how.title }}</h2>
       <ol class="how__list">{% for step in how.steps %}
         <li data-reveal-group>
           <span class="how__verb" data-reveal>{{ step.title }}</span>
@@ -243,7 +218,7 @@
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title">
-      <h2 class="h2" id="faq-title"><span class="h2__en" lang="en">Questions</span><span class="h2__he">{{ faq.title }}</span></h2>
+      <h2 class="h2" id="faq-title">{{ faq.title }}</h2>
       <div class="faq__list">{% for q in faq.questions %}
         <div class="faq__item" data-reveal-group>
           <h3 data-reveal>{{ q.question }}</h3>
@@ -254,7 +229,7 @@
 
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews__head">
-        <h2 class="h2" id="reviews-title"><span class="h2__en" lang="en">Reviews</span><span class="h2__he">{{ reviews.title }}</span></h2>
+        <h2 class="h2" id="reviews-title">{{ reviews.title }}</h2>
         <div class="reviews__nav">
           <button type="button" class="pager__arrow" data-review="prev" aria-label="הביקורת הקודמת"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button type="button" class="pager__arrow" data-review="next" aria-label="הביקורת הבאה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -273,7 +248,7 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__main">
-        <h2 class="h2" id="contact-title"><span class="h2__en" lang="en">Contact</span><span class="h2__he">{{ contact.title }}</span></h2>
+        <h2 class="h2" id="contact-title">{{ contact.title }}</h2>
         <a class="contact__phone" dir="ltr" href="https://wa.me/{{ wa_number }}?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8%20%D7%9C%D7%A7%D7%A2%D7%A7%D7%95%D7%A2" target="_blank" rel="noopener"><span class="sr-only">וואטסאפ: </span>{{ contact.phone }} <span class="sr-only">(נפתח בחלון חדש)</span></a>
       </div>
       <ul class="contact__details">
@@ -349,7 +324,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/main.js?v={{ main_js_version }}" defer></script>
-  <script src="assets/js/reel.js?v={{ reel_js_version }}" defer></script>
   <script src="assets/js/a11y.js?v={{ a11y_js_version }}" defer></script>
 {% include '_preview_badge.html' %}
 </body>
