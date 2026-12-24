@@ -602,12 +602,13 @@
   });
 })();
 
-// כפתור הוואטסאפ מופיע רק אחרי שגוללים מעבר לתמונת הפתיחה
+// כפתור התפריט לבן כשהוא מעל תמונת הפתיחה, וכהה מעל הנייר
 (function () {
   var cover = document.querySelector('.cover');
-  if (!cover || !('IntersectionObserver' in window)) return;
-  var root = document.documentElement;
-  new IntersectionObserver(function (entries) {
-    root.classList.toggle('on-cover', entries[0].intersectionRatio > 0.35);
-  }, { threshold: [0, 0.35, 1] }).observe(cover);
+  if (!cover) return;
+  var root = document.documentElement, ticking = false;
+  function update() { ticking = false; root.classList.toggle('on-cover', cover.getBoundingClientRect().bottom > 70); }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
