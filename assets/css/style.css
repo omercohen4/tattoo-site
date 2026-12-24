@@ -865,3 +865,12 @@ html.a11y-contrast .cover::after { background: rgba(0, 0, 0, .6); }
 .menu__nav a { font-size: clamp(1.3rem, 1.15rem + .5vw, 1.65rem); font-weight: 300; padding: 11px 0; }
 .menu__foot .btn { min-height: 48px; padding: 0 22px; font-size: var(--step-small); }
 body.menu-open .menu-btn span, html.on-cover body.menu-open .menu-btn span { background: var(--ink); box-shadow: none; }
+
+/* מקום לעבודות המוזזות למטה, כדי שלא יעלו על החיצים (במחשב ההזזה גדולה יותר) */
+.work__list { padding-bottom: 27%; }
+@media (max-width: 760px) { .work__list { padding-bottom: 17%; } }
+
+/* הלוגו והכיתוב מתחתיו גבוה, מעל היד, כמו בגלריה של הצלמת; השם והכפתור למטה */
+.cover { justify-content: space-between; padding-top: clamp(84px, 15vh, 150px); }
+.cover__top { margin-bottom: 0; gap: 12px; }
+@media (min-width: 761px) { .cover__img { object-position: 45% 22%; } }
