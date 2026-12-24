@@ -874,3 +874,22 @@ body.menu-open .menu-btn span, html.on-cover body.menu-open .menu-btn span { bac
 .cover { justify-content: space-between; padding-top: clamp(84px, 15vh, 150px); }
 .cover__top { margin-bottom: 0; gap: 12px; }
 @media (min-width: 761px) { .cover__img { object-position: 45% 22%; } }
+
+/* במחשב: התמונה מתמקדת בקעקוע ולא ביד */
+@media (min-width: 761px) {
+  .cover__img { object-position: 72% 52%; scale: 1.32; transform-origin: 72% 52%; }
+}
+
+/* מ"היי, אני סהר" והלאה: כתב דק וקטן, כמו בכותרת אחרי התמונה */
+.about .h2, .how .h2, .faq .h2, .reviews .h2, .contact .h2 {
+  font-weight: 300; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.6rem); line-height: 1.25; letter-spacing: .01em;
+}
+.about .lead { font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); font-weight: 300; }
+.about__text { gap: 18px; }
+.about__text p:not(.lead), .how__list p, .faq__item p, .faq__item div { font-size: clamp(.94rem, .9rem + .15vw, 1.03rem); font-weight: 300; line-height: 1.75; }
+.how__verb { font-weight: 300; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.9rem); letter-spacing: .01em; line-height: 1.2; }
+.faq__item h3 { font-weight: 400; font-size: clamp(1rem, .95rem + .3vw, 1.2rem); }
+.review__text p { font-size: clamp(.98rem, .94rem + .2vw, 1.1rem); }
+.review__text::before { font-size: 3rem; }
+.contact__phone { font-weight: 300; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.6rem); letter-spacing: .02em; }
+.contact__details { font-size: clamp(.98rem, .94rem + .2vw, 1.1rem); font-weight: 300; }
