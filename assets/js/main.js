@@ -79,37 +79,35 @@
       (window.workEntrances || []).forEach(function (t) { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
       gsap.set(items.map(function (li) { return li.querySelector('.work__media'); }), { clearProps: 'opacity,transform' });
     }
-    var shift = 48 * dir; // בעברית "הבא" נמצא משמאל: הישנות יוצאות ימינה, החדשות נכנסות משמאל
+    var shift = 28 * dir; // "הבא" נמצא מימין: בעמוד הבא הישנות יוצאות שמאלה והחדשות נכנסות מימין
     var outgoing = visibleMedia();
     var wasInsideList = toListStart || list.getBoundingClientRect().top < controls.getBoundingClientRect().top;
-    var target = null;
+    // הגלילה לתחילת הרשימה קורית יחד עם היציאה של העבודות, בתנועה אחת רכה ובלי רגע ריק
     if (wasInsideList) {
-      target = Math.max(0, window.scrollY + list.getBoundingClientRect().top - controls.getBoundingClientRect().bottom - 16);
-      window.scrollTo({ top: target, behavior: 'smooth' });
+      var target = Math.max(0, window.scrollY + list.getBoundingClientRect().top - controls.getBoundingClientRect().bottom - 16);
+      var distance = Math.abs(window.scrollY - target);
+      if (distance > 4) {
+        var proxy = { y: window.scrollY };
+        gsap.to(proxy, {
+          y: target, duration: Math.min(0.9, 0.35 + distance / 2500), ease: 'power2.inOut',
+          onUpdate: function () { window.scrollTo(0, proxy.y); }
+        });
+      }
     }
-    // מחכים שהגלילה תסתיים לפני שמחליפים את העבודות, כדי שהדף לא יקפוץ באמצע
-    function afterScroll(cb) {
-      var start = Date.now();
-      (function check() {
-        if (target === null || Math.abs(window.scrollY - target) < 2 || Date.now() - start > 1200) cb();
-        else requestAnimationFrame(check);
-      })();
+    var tl = gsap.timeline({ onComplete: function () { busy = false; } });
+    if (outgoing.length) {
+      tl.to(outgoing, { opacity: 0, x: shift, y: dir ? 0 : -12, duration: 0.22, ease: 'power1.in' });
     }
-    if (!outgoing.length) { afterScroll(swap); return; }
-    gsap.to(outgoing, {
-      opacity: 0, x: shift, y: dir ? 0 : -24, duration: 0.35, ease: 'power2.in', stagger: 0.03,
-      onComplete: function () { afterScroll(swap); }
-    });
-    function swap() {
-      update(change, wasInsideList);
+    tl.add(function () {
+      change();
+      render();
       gsap.set(outgoing, { clearProps: 'opacity,transform' });
       var incoming = visibleMedia();
-      if (!incoming.length) { busy = false; return; }
       gsap.fromTo(incoming,
-        { opacity: 0, x: -shift, y: dir ? 0 : 32 },
-        { opacity: 1, x: 0, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'opacity,transform',
-          onComplete: function () { busy = false; } });
-    }
+        { opacity: 0, x: -shift, y: dir ? 0 : 16 },
+        { opacity: 1, x: 0, y: 0, duration: 0.55, ease: 'power2.out', stagger: 0.05, clearProps: 'opacity,transform' });
+    });
+    tl.to({}, { duration: 0.45 });
   }
 
   if (work) {
@@ -122,7 +120,7 @@
       var step = e.target.closest('.pager button');
       if (step && !step.disabled) {
         var forward = step.dataset.page === 'next';
-        transition(function () { current.page += forward ? 1 : -1; }, true, forward ? 1 : -1);
+        transition(function () { current.page += forward ? 1 : -1; }, true, forward ? -1 : 1);
       }
     });
   }
@@ -573,8 +571,46 @@
     gsap.from(h, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
 
+  // הפתיחה: התמונה זזה לאט יותר מהגלילה, והכיתוב נעלם בעדינות
+  if (document.querySelector('.cover')) {
+    gsap.to('.cover__img', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.cover__top, .cover__bottom', { y: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top top', end: '60% top', scrub: true } });
+  }
+
+  // קו דק בין החלקים, שנמשך מהצד לצד בזמן הגלילה
+  document.querySelectorAll('.rule span').forEach(function (line) {
+    gsap.fromTo(line, { scaleX: 0 }, {
+      scaleX: 1, ease: 'none',
+      scrollTrigger: { trigger: line, start: 'top 95%', end: 'top 55%', scrub: 0.6 }
+    });
+  });
+
+  // הביקורות עולות בעדינות
+  // (כל הרשימה יחד: הזזה של כל כרטיס לחוד בתוך רשימה שנגללת לצד גרמה לרעידה באייפון)
+  if (document.querySelector('.reviews__list')) {
+    gsap.from('.reviews__list', {
+      y: 30, opacity: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: '.reviews__list', start: 'top 88%', once: true }
+    });
+  }
+
   gsap.from('.contact__phone', {
     y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
     scrollTrigger: { trigger: '.contact__phone', start: 'top 90%', once: true }
   });
+})();
+
+// כפתור התפריט לבן כשהוא מעל תמונת הפתיחה, וכהה מעל הנייר
+(function () {
+  var cover = document.querySelector('.cover');
+  if (!cover) return;
+  var root = document.documentElement, ticking = false;
+  function update() {
+    ticking = false;
+    root.classList.toggle('on-cover', cover.getBoundingClientRect().bottom > 70);
+    root.classList.toggle('scrolled', window.scrollY > 24); // המסגרת הדקה נעלמת ברגע שמתחילים לגלול
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();

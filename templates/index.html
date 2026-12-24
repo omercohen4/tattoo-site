@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/heebo-hebrew-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/pirata-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v={{ css_version }}">
 
   <!-- שם האתר שגוגל מציג מעל הכתובת בתוצאות החיפוש -->
@@ -70,8 +70,22 @@
 </head>
 <body>
 {% include '_skip.html' %}
+  <!-- פתיחה כמו בגלריה של הצלמת: תמונה על כל המסך, ועליה הלוגו, השם ו"לעבודות" שעולים בהדרגה -->
+  <section class="cover" id="top">
+    <img class="cover__img" src="assets/img/cover.jpg?v={{ cover_version }}" srcset="assets/img/cover-800.jpg?v={{ cover_version }} 800w, assets/img/cover.jpg?v={{ cover_version }} {{ cover_w }}w" sizes="100vw" width="{{ cover_w }}" height="{{ cover_h }}" fetchpriority="high" alt="">
+    <div class="cover__top">
+      <span class="cover__logo"><img src="assets/img/logo-ink-small.webp?v=2" width="200" height="228" alt=""></span>
+      <p class="cover__kicker" lang="en">Tattoo artist · Ramat Gan</p>
+    </div>
+    <div class="cover__bottom">
+      <h1 class="cover__title"><span lang="en" dir="ltr">Sahar . <br>Tzaig</span><span class="sr-only">, מקעקע ברמת גן: קעקועים בעיצוב אישי, מהסקיצה הראשונה ועד הקו האחרון</span></h1>
+      <a class="cover__cta" href="#work"><span lang="en">View gallery</span><span class="sr-only"> (לעבודות)</span></a>
+    </div>
+  </section>
+
   <header class="bar">
     <a class="bar__name" href="#top" aria-label="Sahar Tzaig, Tattoo Artist, לראש העמוד">
+      <span class="bar__word" lang="en" aria-hidden="true">Sahar Tzaig</span>
       <svg class="sig" viewBox="3 37 869 203" aria-hidden="true" focusable="false">
         <defs><clipPath id="ink-clip"><rect class="sig__clip" x="0" y="0" width="879" height="300"/></clipPath></defs>
         <g class="sig__stencil">
@@ -159,7 +173,6 @@
       </div>
     </section>
     ===== סוף החלק הראשון ===== -->
-    <h1 class="sr-only" id="top">Sahar Tzaig, מקעקע ברמת גן: קעקועים בעיצוב אישי, מהסקיצה הראשונה ועד הקו האחרון</h1>
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="work__side">
@@ -191,13 +204,15 @@
 {%- endfor %}
       </ol>
       <nav class="pager" aria-label="עמודי העבודות" hidden>
-        <button type="button" class="pager__arrow" data-page="prev" aria-label="העמוד הקודם"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="pager__arrow" data-page="next" aria-label="העמוד הבא"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <span class="pager__count" aria-live="polite"><span aria-hidden="true" class="pager__num"></span><span class="sr-only pager__sr"></span></span>
-        <button type="button" class="pager__arrow" data-page="next" aria-label="העמוד הבא"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="pager__arrow" data-page="prev" aria-label="העמוד הקודם"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       </nav>
       <p class="work__empty" hidden>הציורים של סהר יעלו לכאן בקרוב.</p>
 
     </section>
+
+    <div class="rule" aria-hidden="true"><span></span></div>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about__text" data-reveal-group>
@@ -206,6 +221,8 @@
         <p data-reveal>{{ p }}</p>{% endfor %}
       </div>
     </section>
+
+    <div class="rule" aria-hidden="true"><span></span></div>
 
     <section class="how" id="how" aria-labelledby="how-title">
       <h2 class="h2" id="how-title">{{ how.title }}</h2>
@@ -217,6 +234,8 @@
       </ol>
     </section>
 
+    <div class="rule" aria-hidden="true"><span></span></div>
+
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <h2 class="h2" id="faq-title">{{ faq.title }}</h2>
       <div class="faq__list">{% for q in faq.questions %}
@@ -226,6 +245,8 @@
         </div>{% endfor %}
       </div>
     </section>
+
+    <div class="rule" aria-hidden="true"><span></span></div>
 
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews__head">
@@ -245,6 +266,8 @@
         </li>{% endfor %}
       </ul>
     </section>
+
+    <div class="rule" aria-hidden="true"><span></span></div>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__main">
