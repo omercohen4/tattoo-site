@@ -774,3 +774,43 @@ main > section, .faq, .reviews, .contact { background: transparent; }
   .pager { margin-top: 28px; }
 }
 html.a11y-contrast .rule span { background: #ffffff; opacity: .6; }
+
+/* ===== פתיחה: תמונה על כל המסך, כמו בגלריה של הצלמת ===== */
+.cover {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 100vh; height: 100svh; min-height: 520px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+  padding: clamp(56px, 11vh, 120px) 24px clamp(64px, 14vh, 150px);
+  color: #ffffff; background: #2a2622;
+}
+.cover__img { position: absolute; inset: -6% 0 0; z-index: -2; width: 100%; height: 106%; max-width: none; object-fit: cover; object-position: 40% 38%; }
+.cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(18, 16, 14, .28), rgba(18, 16, 14, .1) 35%, rgba(18, 16, 14, .38)); }
+.cover__top { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cover__logo { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 9px; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
+.cover__logo img { width: 34px; height: auto; }
+.cover__kicker { font-family: var(--serif); font-weight: 400; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; direction: ltr; text-shadow: 0 1px 6px rgba(0, 0, 0, .35); }
+.cover__bottom { display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 3vh, 30px); }
+.cover__title {
+  font-family: var(--serif); font-weight: 300; text-transform: uppercase; letter-spacing: .06em; line-height: 1.08;
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 4.4rem); color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, .3);
+}
+.cover__cta {
+  font-family: var(--serif); font-weight: 400; font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase;
+  color: #ffffff; text-decoration: none; padding: 8px 2px 6px; border-bottom: 1px solid rgba(255, 255, 255, .9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+}
+@media (min-width: 761px) { .cover__title br { display: none; } .cover__kicker, .cover__cta { font-size: 12.5px; } }
+/* עלייה בהדרגה, כמו בסרטון: קודם התמונה, אחר כך הלוגו, השם והקישור */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion:not(.a11y-calm) .cover__img { animation: cover-img 1.8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  html.motion:not(.a11y-calm) .cover__top > *, html.motion:not(.a11y-calm) .cover__bottom > * { animation: cover-up 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  html.motion:not(.a11y-calm) .cover__logo { animation-delay: .35s !important; }
+  html.motion:not(.a11y-calm) .cover__kicker { animation-delay: .5s !important; }
+  html.motion:not(.a11y-calm) .cover__title { animation-delay: .75s !important; }
+  html.motion:not(.a11y-calm) .cover__cta { animation-delay: 1.05s !important; }
+}
+@keyframes cover-img { from { opacity: 0; transform: scale(1.06); } }
+@keyframes cover-up { from { opacity: 0; transform: translateY(14px); } }
+html.a11y-contrast .cover::after { background: rgba(0, 0, 0, .6); }
+.float-wa { transition: opacity .35s var(--ease), transform .35s var(--ease); }
+html.on-cover .float-wa { opacity: 0; transform: translateY(12px); pointer-events: none; visibility: hidden; }

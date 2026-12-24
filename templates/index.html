@@ -70,6 +70,19 @@
 </head>
 <body>
 {% include '_skip.html' %}
+  <!-- פתיחה כמו בגלריה של הצלמת: תמונה על כל המסך, ועליה הלוגו, השם ו"לעבודות" שעולים בהדרגה -->
+  <section class="cover" id="top">
+    <img class="cover__img" src="assets/img/cover.jpg?v={{ cover_version }}" width="475" height="714" fetchpriority="high" alt="">
+    <div class="cover__top">
+      <span class="cover__logo"><img src="assets/img/logo-ink-small.webp?v=2" width="200" height="228" alt=""></span>
+      <p class="cover__kicker" lang="en">Tattoo artist · Ramat Gan</p>
+    </div>
+    <div class="cover__bottom">
+      <h1 class="cover__title"><span lang="en" dir="ltr">Sahar . <br>Tzaig</span><span class="sr-only">, מקעקע ברמת גן: קעקועים בעיצוב אישי, מהסקיצה הראשונה ועד הקו האחרון</span></h1>
+      <a class="cover__cta" href="#work"><span lang="en">View gallery</span><span class="sr-only"> (לעבודות)</span></a>
+    </div>
+  </section>
+
   <header class="bar">
     <a class="bar__name" href="#top" aria-label="Sahar Tzaig, Tattoo Artist, לראש העמוד">
       <span class="bar__word" lang="en" aria-hidden="true">Sahar Tzaig</span>
@@ -160,7 +173,6 @@
       </div>
     </section>
     ===== סוף החלק הראשון ===== -->
-    <h1 class="sr-only" id="top">Sahar Tzaig, מקעקע ברמת גן: קעקועים בעיצוב אישי, מהסקיצה הראשונה ועד הקו האחרון</h1>
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="work__side">

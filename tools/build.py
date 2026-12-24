@@ -184,6 +184,7 @@ def main():
         wa_number='972' + local,
         a11y_phone_tel='+972' + re.sub(r'\D', '', a11y['coordinator_phone']).lstrip('0'),
         css_version=asset_version('assets/css/style.css'),
+        cover_version=asset_version('assets/img/cover.jpg'),
         a11y_js_version=asset_version('assets/js/a11y.js'),
         main_js_version=asset_version('assets/js/main.js'),
     )

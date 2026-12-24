@@ -573,6 +573,12 @@
     gsap.from(h, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
 
+  // הפתיחה: התמונה זזה לאט יותר מהגלילה, והכיתוב נעלם בעדינות
+  if (document.querySelector('.cover')) {
+    gsap.to('.cover__img', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.cover__top, .cover__bottom', { y: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top top', end: '60% top', scrub: true } });
+  }
+
   // קו דק בין החלקים, שנמשך מהצד לצד בזמן הגלילה
   document.querySelectorAll('.rule span').forEach(function (line) {
     gsap.fromTo(line, { scaleX: 0 }, {
@@ -594,4 +600,14 @@
     y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
     scrollTrigger: { trigger: '.contact__phone', start: 'top 90%', once: true }
   });
+})();
+
+// כפתור הוואטסאפ מופיע רק אחרי שגוללים מעבר לתמונת הפתיחה
+(function () {
+  var cover = document.querySelector('.cover');
+  if (!cover || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  new IntersectionObserver(function (entries) {
+    root.classList.toggle('on-cover', entries[0].intersectionRatio > 0.35);
+  }, { threshold: [0, 0.35, 1] }).observe(cover);
 })();
