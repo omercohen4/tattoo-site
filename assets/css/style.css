@@ -846,3 +846,22 @@ html.scrolled body::after { opacity: 0; }
 .work__title { font-weight: 300; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.6rem); line-height: 1.35; letter-spacing: .01em; max-width: 18ch; }
 .work__note { font-size: var(--step-body); color: var(--muted); }
 html.a11y-contrast .cover::after { background: rgba(0, 0, 0, .6); }
+
+/* הפתיחה: הטשטוש מתחיל נמוך יותר, והכיתוב מקובץ יחד עם רווחים מתונים */
+.cover { justify-content: flex-end; padding-bottom: clamp(96px, 17vh, 190px); }
+.cover::after {
+  background:
+    linear-gradient(to bottom, rgba(236, 232, 226, 0) 84%, rgba(236, 232, 226, .5) 93%, var(--paper) 100%),
+    linear-gradient(rgba(18, 16, 14, .18), rgba(18, 16, 14, .1) 40%, rgba(18, 16, 14, .4) 78%, rgba(18, 16, 14, .1) 100%);
+}
+.cover__top { gap: 10px; margin-bottom: clamp(26px, 4.5vh, 44px); }
+.cover__bottom { gap: clamp(16px, 2.4vh, 22px); }
+/* אחרי התמונה: הכותרת, הסטודיו והלשוניות קרובים יותר */
+.work { row-gap: 16px; }
+.work__head { gap: 14px; padding-bottom: 8px; }
+
+/* התפריט: צר יותר ובכתב קטן יותר */
+.menu__panel { width: min(400px, 80vw); padding-left: clamp(20px, 2.4vw, 32px); padding-right: clamp(20px, 2.4vw, 32px); gap: 24px; }
+.menu__nav a { font-size: clamp(1.3rem, 1.15rem + .5vw, 1.65rem); font-weight: 300; padding: 11px 0; }
+.menu__foot .btn { min-height: 48px; padding: 0 22px; font-size: var(--step-small); }
+body.menu-open .menu-btn span, html.on-cover body.menu-open .menu-btn span { background: var(--ink); box-shadow: none; }

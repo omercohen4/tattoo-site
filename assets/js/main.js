@@ -79,37 +79,35 @@
       (window.workEntrances || []).forEach(function (t) { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
       gsap.set(items.map(function (li) { return li.querySelector('.work__media'); }), { clearProps: 'opacity,transform' });
     }
-    var shift = 48 * dir; // "הבא" נמצא מימין: בעמוד הבא הישנות יוצאות שמאלה והחדשות נכנסות מימין
+    var shift = 28 * dir; // "הבא" נמצא מימין: בעמוד הבא הישנות יוצאות שמאלה והחדשות נכנסות מימין
     var outgoing = visibleMedia();
     var wasInsideList = toListStart || list.getBoundingClientRect().top < controls.getBoundingClientRect().top;
-    var target = null;
+    // הגלילה לתחילת הרשימה קורית יחד עם היציאה של העבודות, בתנועה אחת רכה ובלי רגע ריק
     if (wasInsideList) {
-      target = Math.max(0, window.scrollY + list.getBoundingClientRect().top - controls.getBoundingClientRect().bottom - 16);
-      window.scrollTo({ top: target, behavior: 'smooth' });
+      var target = Math.max(0, window.scrollY + list.getBoundingClientRect().top - controls.getBoundingClientRect().bottom - 16);
+      var distance = Math.abs(window.scrollY - target);
+      if (distance > 4) {
+        var proxy = { y: window.scrollY };
+        gsap.to(proxy, {
+          y: target, duration: Math.min(0.9, 0.35 + distance / 2500), ease: 'power2.inOut',
+          onUpdate: function () { window.scrollTo(0, proxy.y); }
+        });
+      }
     }
-    // מחכים שהגלילה תסתיים לפני שמחליפים את העבודות, כדי שהדף לא יקפוץ באמצע
-    function afterScroll(cb) {
-      var start = Date.now();
-      (function check() {
-        if (target === null || Math.abs(window.scrollY - target) < 2 || Date.now() - start > 1200) cb();
-        else requestAnimationFrame(check);
-      })();
+    var tl = gsap.timeline({ onComplete: function () { busy = false; } });
+    if (outgoing.length) {
+      tl.to(outgoing, { opacity: 0, x: shift, y: dir ? 0 : -12, duration: 0.22, ease: 'power1.in' });
     }
-    if (!outgoing.length) { afterScroll(swap); return; }
-    gsap.to(outgoing, {
-      opacity: 0, x: shift, y: dir ? 0 : -24, duration: 0.35, ease: 'power2.in', stagger: 0.03,
-      onComplete: function () { afterScroll(swap); }
-    });
-    function swap() {
-      update(change, wasInsideList);
+    tl.add(function () {
+      change();
+      render();
       gsap.set(outgoing, { clearProps: 'opacity,transform' });
       var incoming = visibleMedia();
-      if (!incoming.length) { busy = false; return; }
       gsap.fromTo(incoming,
-        { opacity: 0, x: -shift, y: dir ? 0 : 32 },
-        { opacity: 1, x: 0, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'opacity,transform',
-          onComplete: function () { busy = false; } });
-    }
+        { opacity: 0, x: -shift, y: dir ? 0 : 16 },
+        { opacity: 1, x: 0, y: 0, duration: 0.55, ease: 'power2.out', stagger: 0.05, clearProps: 'opacity,transform' });
+    });
+    tl.to({}, { duration: 0.45 });
   }
 
   if (work) {
@@ -587,12 +585,12 @@
     });
   });
 
-  // הביקורות נכנסות אחת אחרי השנייה
-  var revCards = document.querySelectorAll('.review');
-  if (revCards.length) {
-    gsap.from(revCards, {
-      x: -40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12,
-      scrollTrigger: { trigger: '.reviews__list', start: 'top 85%', once: true }
+  // הביקורות עולות בעדינות
+  // (כל הרשימה יחד: הזזה של כל כרטיס לחוד בתוך רשימה שנגללת לצד גרמה לרעידה באייפון)
+  if (document.querySelector('.reviews__list')) {
+    gsap.from('.reviews__list', {
+      y: 30, opacity: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: '.reviews__list', start: 'top 88%', once: true }
     });
   }
 
