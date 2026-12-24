@@ -58,6 +58,18 @@ content:
             type: string
             description: לא מופיע באתר. עוזר לגוגל ולעיוורים להבין מה רואים בתמונה.
 
+  - name: cover
+    label: תמונת פתיחה
+    description: התמונה על כל המסך בראש האתר. אפשר להעלות כל תמונה, לאורך או לרוחב; האתר מקטין ומתאים אותה לבד. כדאי תמונה חדה, שהעיקר בה (הקעקוע) באמצע.
+    type: file
+    path: content/cover.yml
+    format: yaml
+    fields:
+      - name: image
+        label: תמונה
+        type: image
+        required: true
+
   - name: gallery
     label: כותרת הגלריה
     description: הטקסט ליד התמונה של סהר, בראש העמוד.

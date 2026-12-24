@@ -96,6 +96,31 @@ def process_image(rel):
     return out
 
 
+COVER_OUT = ('assets/img/cover.jpg', 1600), ('assets/img/cover-800.jpg', 800)
+
+
+def cover_image():
+    """מכין את תמונת הפתיחה מהתמונה שנבחרה בפאנל: מסובב לפי הטלפון, מקטין ודוחס.
+    התמונה לא נחתכת: האתר ממלא איתה את המסך ובוחר את החלק המתאים לכל גודל מסך.
+    מחזיר את הרוחב והגובה של התמונה הגדולה."""
+    rel = str(load('cover').get('image') or '').split('?')[0].lstrip('/')
+    src = path(rel)
+    if not rel or not os.path.exists(src):
+        print('אזהרה: תמונת הפתיחה לא נמצאה, נשארת התמונה הקודמת:', rel)
+        with Image.open(path(COVER_OUT[0][0])) as im:
+            return im.size
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert('RGB')
+        big = None
+        for out, width in COVER_OUT:
+            copy = im.copy()
+            if copy.width > width:
+                copy = copy.resize((width, round(copy.height * width / copy.width)), Image.LANCZOS)
+            copy.save(path(out), quality=84, optimize=True, progressive=True)
+            big = big or copy.size
+    return big
+
+
 def variants(rel, version, width):
     """יוצר גרסאות קטנות של תמונה (אם עוד אין) ומחזיר את ה-srcset שלה."""
     os.makedirs(path(SIZES_DIR), exist_ok=True)
@@ -159,6 +184,8 @@ def main():
             if SIZES_DIR + '/' + f not in USED_SIZES:
                 os.remove(path(SIZES_DIR, f))
 
+    cover_w, cover_h = cover_image()
+
     contact = load('contact')
     for k in ('weekdays_open', 'weekdays_close', 'friday_open', 'friday_close'):
         contact[k] = clock(contact.get(k))
@@ -185,6 +212,7 @@ def main():
         a11y_phone_tel='+972' + re.sub(r'\D', '', a11y['coordinator_phone']).lstrip('0'),
         css_version=asset_version('assets/css/style.css'),
         cover_version=asset_version('assets/img/cover.jpg'),
+        cover_w=cover_w, cover_h=cover_h,
         a11y_js_version=asset_version('assets/js/a11y.js'),
         main_js_version=asset_version('assets/js/main.js'),
     )
