@@ -72,7 +72,7 @@
 {% include '_skip.html' %}
   <!-- פתיחה כמו בגלריה של הצלמת: תמונה על כל המסך, ועליה הלוגו, השם ו"לעבודות" שעולים בהדרגה -->
   <section class="cover" id="top">
-    <img class="cover__img" src="assets/img/cover.jpg?v={{ cover_version }}" width="475" height="714" fetchpriority="high" alt="">
+    <img class="cover__img" src="assets/img/cover.jpg?v={{ cover_version }}" srcset="assets/img/cover-800.jpg?v={{ cover_version }} 800w, assets/img/cover.jpg?v={{ cover_version }} 1206w" sizes="100vw" width="1206" height="1665" fetchpriority="high" alt="">
     <div class="cover__top">
       <span class="cover__logo"><img src="assets/img/logo-ink-small.webp?v=2" width="200" height="228" alt=""></span>
       <p class="cover__kicker" lang="en">Tattoo artist · Ramat Gan</p>

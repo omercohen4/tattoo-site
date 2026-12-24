@@ -830,3 +830,19 @@ html.on-cover .menu-btn span { background: #ffffff; box-shadow: 0 1px 4px rgba(0
 .work { padding-top: 20px; }
 .work__head { padding-top: 12px; }
 .work__controls { padding-top: 8px; }
+
+/* המסגרת הדקה רק בפתיחה: נעלמת ברגע שמתחילים לגלול */
+body::after { transition: opacity .5s var(--ease); }
+html.scrolled body::after { opacity: 0; }
+/* מעבר רך מהתמונה לנייר, בלי קו חד */
+.cover { padding-bottom: clamp(120px, 24vh, 240px); }
+.cover::after {
+  background:
+    linear-gradient(to bottom, rgba(236, 232, 226, 0) 72%, rgba(236, 232, 226, .55) 86%, var(--paper) 100%),
+    linear-gradient(rgba(18, 16, 14, .28), rgba(18, 16, 14, .1) 35%, rgba(18, 16, 14, .36) 70%, rgba(18, 16, 14, 0) 100%);
+}
+.cover__img { object-position: 45% 40%; }
+/* הכותרת אחרי התמונה: דקה וקטנה יותר, לא "רגילה" */
+.work__title { font-weight: 300; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.6rem); line-height: 1.35; letter-spacing: .01em; max-width: 18ch; }
+.work__note { font-size: var(--step-body); color: var(--muted); }
+html.a11y-contrast .cover::after { background: rgba(0, 0, 0, .6); }

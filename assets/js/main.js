@@ -607,7 +607,11 @@
   var cover = document.querySelector('.cover');
   if (!cover) return;
   var root = document.documentElement, ticking = false;
-  function update() { ticking = false; root.classList.toggle('on-cover', cover.getBoundingClientRect().bottom > 70); }
+  function update() {
+    ticking = false;
+    root.classList.toggle('on-cover', cover.getBoundingClientRect().bottom > 70);
+    root.classList.toggle('scrolled', window.scrollY > 24); // המסגרת הדקה נעלמת ברגע שמתחילים לגלול
+  }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
